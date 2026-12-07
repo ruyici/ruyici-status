@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruyici.github.io/ruyici-status/schemas/history.schema.json",
+  "title": "RuyiCI history",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "snapshot_id", "data_kind", "generated_at", "timezone", "windows"],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "snapshot_id": {"type": "string", "format": "uuid"},
+    "data_kind": {"enum": ["live", "illustrative_example"]},
+    "generated_at": {"$ref": "#/$defs/timestamp"},
+    "timezone": {"const": "UTC"},
+    "windows": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"$ref": "#/$defs/window"},
+      "allOf": [
+        {"contains": {"type": "object", "properties": {"days": {"const": 7}}, "required": ["days"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"type": "object", "properties": {"days": {"const": 30}}, "required": ["days"]}, "minContains": 1, "maxContains": 1}
+      ]
+    }
+  },
+  "$defs": {
+    "timestamp": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "nullableTimestamp": {"oneOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "covered_from", "covered_through", "all_attempts_enumerated"],
+      "properties": {
+        "state": {"enum": ["complete", "partial", "unavailable"]},
+        "covered_from": {"$ref": "#/$defs/nullableTimestamp"},
+        "covered_through": {"$ref": "#/$defs/nullableTimestamp"},
+        "all_attempts_enumerated": {"type": "boolean"}
+      },
+      "allOf": [
+        {"if": {"properties": {"state": {"const": "complete"}}, "required": ["state"]}, "then": {"properties": {"covered_from": {"$ref": "#/$defs/timestamp"}, "covered_through": {"$ref": "#/$defs/timestamp"}, "all_attempts_enumerated": {"const": true}}}},
+        {"if": {"properties": {"state": {"const": "unavailable"}}, "required": ["state"]}, "then": {"properties": {"covered_from": {"type": "null"}, "covered_through": {"type": "null"}, "all_attempts_enumerated": {"const": false}}}}
+      ]
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sample_quality", "run_count", "eligible_run_count", "success_count", "failure_count", "timed_out_count", "cancelled_count", "other_count", "success_rate", "average_duration_seconds", "p95_duration_seconds"],
+      "properties": {
+        "sample_quality": {"enum": ["no_data", "insufficient", "sufficient"]},
+        "run_count": {"type": "integer", "minimum": 0},
+        "eligible_run_count": {"type": "integer", "minimum": 0},
+        "success_count": {"type": "integer", "minimum": 0},
+        "failure_count": {"type": "integer", "minimum": 0},
+        "timed_out_count": {"type": "integer", "minimum": 0},
+        "cancelled_count": {"type": "integer", "minimum": 0},
+        "other_count": {"type": "integer", "minimum": 0},
+        "success_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "average_duration_seconds": {"type": ["integer", "null"], "minimum": 0},
+        "p95_duration_seconds": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "daily": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "metrics"],
+      "properties": {
+        "date": {"type": "string", "format": "date"},
+        "metrics": {"$ref": "#/$defs/metrics"}
+      }
+    },
+    "projectHistory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project_id", "project_name", "metrics", "daily"],
+      "properties": {
+        "project_id": {"type": "string", "minLength": 1, "maxLength": 64},
+        "project_name": {"type": "string", "minLength": 1, "maxLength": 100},
+        "metrics": {"$ref": "#/$defs/metrics"},
+        "daily": {"type": "array", "items": {"$ref": "#/$defs/daily"}}
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["days", "starts_at", "ends_at", "coverage", "minimum_sample_size", "overall", "projects"],
+      "properties": {
+        "days": {"enum": [7, 30]},
+        "starts_at": {"$ref": "#/$defs/timestamp"},
+        "ends_at": {"$ref": "#/$defs/timestamp"},
+        "coverage": {"$ref": "#/$defs/coverage"},
+        "minimum_sample_size": {"type": "integer", "minimum": 1},
+        "overall": {"$ref": "#/$defs/metrics"},
+        "projects": {"type": "array", "items": {"$ref": "#/$defs/projectHistory"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"coverage": {"properties": {"state": {"const": "unavailable"}}, "required": ["state"]}}, "required": ["coverage"]},
+          "then": {
+            "properties": {
+              "overall": {
+                "properties": {
+                  "sample_quality": {"const": "no_data"},
+                  "run_count": {"const": 0},
+                  "eligible_run_count": {"const": 0},
+                  "success_count": {"const": 0},
+                  "failure_count": {"const": 0},
+                  "timed_out_count": {"const": 0},
+                  "cancelled_count": {"const": 0},
+                  "other_count": {"const": 0},
+                  "success_rate": {"type": "null"},
+                  "average_duration_seconds": {"type": "null"},
+                  "p95_duration_seconds": {"type": "null"}
+                }
+              },
+              "projects": {"maxItems": 0}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.1.0",
+  "snapshot_id": "a2f26425-056f-4542-ac19-028e095770d9",
+  "data_kind": "live",
+  "generated_at": "2026-11-27T17:39:50Z",
+  "evaluation": {
+    "state": "unavailable",
+    "last_evaluated_at": null
+  },
+  "active": {
+    "total_count": 0,
+    "returned_count": 0,
+    "items": []
+  },
+  "recently_resolved": {
+    "since": "2026-10-29T00:00:00Z",
+    "total_count": 0,
+    "returned_count": 0,
+    "items": []
+  }
+}

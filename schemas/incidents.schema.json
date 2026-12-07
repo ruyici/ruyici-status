@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruyici.github.io/ruyici-status/schemas/incidents.schema.json",
+  "title": "RuyiCI incidents",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "snapshot_id", "data_kind", "generated_at", "evaluation", "active", "recently_resolved"],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "snapshot_id": {"type": "string", "format": "uuid"},
+    "data_kind": {"enum": ["live", "illustrative_example"]},
+    "generated_at": {"$ref": "#/$defs/timestamp"},
+    "evaluation": {"$ref": "#/$defs/evaluation"},
+    "active": {
+      "allOf": [
+        {"$ref": "#/$defs/incidentCollection"},
+        {"type": "object", "properties": {"items": {"type": "array", "items": {"$ref": "#/$defs/activeIncident"}}}}
+      ]
+    },
+    "recently_resolved": {
+      "allOf": [
+        {"$ref": "#/$defs/incidentCollection"},
+        {
+          "type": "object",
+          "required": ["since"],
+          "properties": {
+            "since": {"$ref": "#/$defs/timestamp"},
+            "items": {"type": "array", "items": {"$ref": "#/$defs/resolvedIncident"}}
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"evaluation": {"properties": {"state": {"const": "unavailable"}}, "required": ["state"]}}, "required": ["evaluation"]},
+      "then": {
+        "properties": {
+          "active": {"properties": {"total_count": {"const": 0}, "returned_count": {"const": 0}, "items": {"maxItems": 0}}},
+          "recently_resolved": {"properties": {"total_count": {"const": 0}, "returned_count": {"const": 0}, "items": {"maxItems": 0}}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "timestamp": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "nullableTimestamp": {"oneOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+    "nullableId": {"type": ["string", "null"], "maxLength": 255},
+    "nullableUrl": {"oneOf": [{"type": "string", "format": "uri", "pattern": "^https://", "maxLength": 2048}, {"type": "null"}]},
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "last_evaluated_at"],
+      "properties": {
+        "state": {"enum": ["available", "unavailable"]},
+        "last_evaluated_at": {"$ref": "#/$defs/nullableTimestamp"}
+      },
+      "allOf": [
+        {"if": {"properties": {"state": {"const": "available"}}, "required": ["state"]}, "then": {"properties": {"last_evaluated_at": {"$ref": "#/$defs/timestamp"}}}}
+      ]
+    },
+    "incidentCollection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_count", "returned_count", "items"],
+      "properties": {
+        "since": {"$ref": "#/$defs/timestamp"},
+        "total_count": {"type": "integer", "minimum": 0},
+        "returned_count": {"type": "integer", "minimum": 0},
+        "items": {"type": "array", "items": {"$ref": "#/$defs/incident"}}
+      }
+    },
+    "incident": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "severity", "status", "project_id", "project_name", "workflow_id", "workflow_name", "run_id", "job_id", "first_detected_at", "last_observed_at", "resolved_at", "observation_count", "summary", "external_url"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "maxLength": 255},
+        "type": {"enum": ["workflow_failure", "workflow_timeout", "workflow_stale", "monitoring_data_unavailable"]},
+        "severity": {"enum": ["warning", "critical"]},
+        "status": {"enum": ["detected", "active", "resolved"]},
+        "project_id": {"type": "string", "minLength": 1, "maxLength": 64},
+        "project_name": {"type": "string", "minLength": 1, "maxLength": 100},
+        "workflow_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "workflow_name": {"type": "string", "minLength": 1, "maxLength": 200},
+        "run_id": {"$ref": "#/$defs/nullableId"},
+        "job_id": {"$ref": "#/$defs/nullableId"},
+        "first_detected_at": {"$ref": "#/$defs/timestamp"},
+        "last_observed_at": {"$ref": "#/$defs/timestamp"},
+        "resolved_at": {"$ref": "#/$defs/nullableTimestamp"},
+        "observation_count": {"type": "integer", "minimum": 1},
+        "summary": {"type": "string", "minLength": 1, "maxLength": 500},
+        "external_url": {"$ref": "#/$defs/nullableUrl"}
+      }
+    },
+    "activeIncident": {
+      "allOf": [
+        {"$ref": "#/$defs/incident"},
+        {"type": "object", "properties": {"status": {"enum": ["detected", "active"]}, "resolved_at": {"type": "null"}}}
+      ]
+    },
+    "resolvedIncident": {
+      "allOf": [
+        {"$ref": "#/$defs/incident"},
+        {"type": "object", "properties": {"status": {"const": "resolved"}, "resolved_at": {"$ref": "#/$defs/timestamp"}}}
+      ]
+    }
+  }
+}

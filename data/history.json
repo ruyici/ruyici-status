@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.1.0",
+  "snapshot_id": "a2f26425-056f-4542-ac19-028e095770d9",
+  "data_kind": "live",
+  "generated_at": "2026-11-27T17:39:50Z",
+  "timezone": "UTC",
+  "windows": [
+    {
+      "days": 7,
+      "starts_at": "2026-11-21T00:00:00Z",
+      "ends_at": "2026-11-27T17:39:50Z",
+      "coverage": {
+        "state": "partial",
+        "covered_from": "2026-11-26T14:25:32Z",
+        "covered_through": "2026-11-27T00:06:35Z",
+        "all_attempts_enumerated": false
+      },
+      "minimum_sample_size": 5,
+      "overall": {
+        "sample_quality": "no_data",
+        "run_count": 0,
+        "eligible_run_count": 0,
+        "success_count": 0,
+        "failure_count": 0,
+        "timed_out_count": 0,
+        "cancelled_count": 0,
+        "other_count": 0,
+        "success_rate": null,
+        "average_duration_seconds": null,
+        "p95_duration_seconds": null
+      },
+      "projects": [
+        {
+          "project_id": "pytorch-crcr",
+          "project_name": "PyTorch CRCR CI",
+          "metrics": {
+            "sample_quality": "no_data",
+            "run_count": 0,
+            "eligible_run_count": 0,
+            "success_count": 0,
+            "failure_count": 0,
+            "timed_out_count": 0,
+            "cancelled_count": 0,
+            "other_count": 0,
+            "success_rate": null,
+            "average_duration_seconds": null,
+            "p95_duration_seconds": null
+          },
+          "daily": []
+        }
+      ]
+    },
+    {
+      "days": 30,
+      "starts_at": "2026-10-29T00:00:00Z",
+      "ends_at": "2026-11-27T17:39:50Z",
+      "coverage": {
+        "state": "partial",
+        "covered_from": "2026-11-26T14:25:32Z",
+        "covered_through": "2026-11-27T00:06:35Z",
+        "all_attempts_enumerated": false
+      },
+      "minimum_sample_size": 5,
+      "overall": {
+        "sample_quality": "no_data",
+        "run_count": 0,
+        "eligible_run_count": 0,
+        "success_count": 0,
+        "failure_count": 0,
+        "timed_out_count": 0,
+        "cancelled_count": 0,
+        "other_count": 0,
+        "success_rate": null,
+        "average_duration_seconds": null,
+        "p95_duration_seconds": null
+      },
+      "projects": [
+        {
+          "project_id": "pytorch-crcr",
+          "project_name": "PyTorch CRCR CI",
+          "metrics": {
+            "sample_quality": "no_data",
+            "run_count": 0,
+            "eligible_run_count": 0,
+            "success_count": 0,
+            "failure_count": 0,
+            "timed_out_count": 0,
+            "cancelled_count": 0,
+            "other_count": 0,
+            "success_rate": null,
+            "average_duration_seconds": null,
+            "p95_duration_seconds": null
+          },
+          "daily": []
+        }
+      ]
+    }
+  ]
+}

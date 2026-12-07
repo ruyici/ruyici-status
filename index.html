@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Static RuyiCI operations status dashboard">
+  <title>RuyiCI // Operations Status</title>
+  <link rel="stylesheet" href="assets/css/status.css">
+</head>
+<body>
+  <div class="top-rule" aria-hidden="true"></div>
+  <header class="masthead">
+    <div class="brand-lockup">
+      <span class="brand-mark" aria-hidden="true">RC</span>
+      <div>
+        <p class="eyebrow">RISC-V BUILD INFRASTRUCTURE</p>
+        <h1>RuyiCI Operations</h1>
+      </div>
+    </div>
+    <div class="snapshot-stamp">
+      <span class="label">SNAPSHOT</span>
+      <strong id="snapshot-id">awaiting data</strong>
+      <time id="generated-at">--</time>
+    </div>
+  </header>
+
+  <main>
+    <div id="example-banner" class="example-banner" hidden>
+      <strong>ILLUSTRATIVE DATA</strong>
+      <span>This local placeholder is not a live service report.</span>
+    </div>
+
+    <section id="loading" class="loading-state" aria-live="polite">
+      <span class="loading-pulse" aria-hidden="true"></span>
+      Reading local snapshot&hellip;
+    </section>
+
+    <section id="unavailable" class="fault-panel" hidden aria-live="assertive">
+      <p class="eyebrow">DATA INTERLOCK</p>
+      <h2>Status unavailable</h2>
+      <p id="fault-message">The snapshot could not be safely displayed.</p>
+      <button id="retry" type="button">Retry data load</button>
+    </section>
+
+    <div id="dashboard" hidden>
+      <section class="signal-grid" aria-label="System signals">
+        <article class="signal signal-overall">
+          <span class="signal-index">01 / OVERALL</span>
+          <div class="signal-line"><span id="overall-lamp" class="lamp"></span><strong id="overall-state">--</strong></div>
+          <p id="overall-detail">--</p>
+        </article>
+        <article class="signal">
+          <span class="signal-index">02 / MONITOR</span>
+          <div class="signal-line"><span id="monitor-lamp" class="lamp"></span><strong id="monitor-state">--</strong></div>
+          <p id="monitor-detail">--</p>
+        </article>
+        <article class="signal">
+          <span class="signal-index">03 / COLLECTION</span>
+          <div class="signal-line"><span id="collection-lamp" class="lamp"></span><strong id="collection-state">--</strong></div>
+          <p id="collection-detail">--</p>
+        </article>
+        <article class="signal">
+          <span class="signal-index">04 / SNAPSHOT</span>
+          <div class="signal-line"><span id="snapshot-lamp" class="lamp"></span><strong id="snapshot-state">--</strong></div>
+          <p id="snapshot-detail">--</p>
+        </article>
+      </section>
+
+      <section class="capability-strip" aria-label="Data capabilities">
+        <div><span class="label">INCIDENTS</span><strong id="incidents-capability" class="capability">--</strong></div>
+        <p id="incidents-note">--</p>
+        <div><span class="label">HISTORY</span><strong id="history-capability" class="capability">--</strong></div>
+        <p id="history-note">--</p>
+      </section>
+
+      <section class="section-block">
+        <header class="section-heading">
+          <div><span class="section-number">A</span><h2>Project matrix</h2></div>
+          <p id="project-summary">--</p>
+        </header>
+        <div id="projects" class="project-list"></div>
+      </section>
+
+      <section class="section-block history-block">
+        <header class="section-heading">
+          <div><span class="section-number">B</span><h2>Historical counts</h2></div>
+          <p>UTC windows</p>
+        </header>
+        <div id="history-warning" class="coverage-warning"></div>
+        <div id="history" class="history-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>RUYICI STATUS CONSOLE</span>
+    <span>STATIC / READ-ONLY / SCHEMA 1.1.0</span>
+  </footer>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
