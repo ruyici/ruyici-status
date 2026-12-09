@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1.0",
-  "snapshot_id": "a2f26425-056f-4542-ac19-028e095770d9",
+  "snapshot_id": "db6ea564-2597-49d3-8e28-d7674dbd617c",
   "data_kind": "live",
-  "generated_at": "2026-11-27T17:39:50Z",
+  "generated_at": "2026-12-09T07:31:17Z",
   "capabilities": {
     "incidents": "unavailable",
     "history": "partial"
@@ -16,14 +16,14 @@
     "failed_collection_count": 0
   },
   "collection_freshness": {
-    "state": "stale",
-    "reference_at": "2026-11-27T09:33:48Z",
-    "age_seconds": 29162,
+    "state": "fresh",
+    "reference_at": "2026-12-09T07:31:17Z",
+    "age_seconds": 0,
     "stale_after_seconds": 7200
   },
   "snapshot_freshness": {
     "state": "fresh",
-    "reference_at": "2026-11-27T17:39:50Z",
+    "reference_at": "2026-12-09T07:31:17Z",
     "age_seconds": 0,
     "stale_after_seconds": 7200
   },
@@ -33,31 +33,31 @@
     "in_progress_project_count": 0,
     "warning_project_count": 0,
     "critical_project_count": 0,
-    "unavailable_project_count": 1,
-    "unknown_project_count": 0,
+    "unavailable_project_count": 0,
+    "unknown_project_count": 1,
     "active_incident_count": null
   },
   "projects": [
     {
       "id": "pytorch-crcr",
       "name": "PyTorch CRCR CI",
-      "health": "unavailable",
+      "health": "unknown",
       "project_url": "https://github.com/ruyici/pytorch-ci",
       "workflows": [
         {
           "id": "pytorch-crcr-ci",
           "name": "pytorch-crcr-ci",
-          "health": "unavailable",
+          "health": "unknown",
           "provider": "github_actions",
           "repository": "ruyici/pytorch-ci",
           "external_url": "https://github.com/ruyici/pytorch-ci/actions/workflows/ci-riscv64-crcr.yml",
-          "last_collection_at": "2026-11-27T09:33:48Z",
+          "last_collection_at": "2026-12-09T07:31:17Z",
           "last_collection_status": "success",
-          "last_new_run_at": "2026-11-27T00:06:35Z",
+          "last_new_run_at": "2026-12-08T07:26:32Z",
           "runs": [
             {
-              "id": "github_actions:pytorch-crcr-ci:45914793254:1",
-              "external_id": "45914793254",
+              "id": "github_actions:pytorch-crcr-ci:48010656328:1",
+              "external_id": "48010656328",
               "attempt": 1,
               "name": "PyTorch RISC-V CRCR CI",
               "status": "completed",
@@ -65,31 +65,31 @@
               "completion_time_state": "unavailable",
               "branch": null,
               "revision": null,
-              "created_at": "2026-11-27T00:06:35Z",
-              "started_at": "2026-11-27T00:06:35Z",
+              "created_at": "2026-12-08T07:26:32Z",
+              "started_at": "2026-12-08T07:26:32Z",
               "completed_at": null,
-              "updated_at": "2026-11-27T02:50:37Z",
+              "updated_at": "2026-12-08T09:14:38Z",
               "duration_seconds": null,
-              "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/45914793254",
+              "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/48010656328",
               "jobs": [
                 {
-                  "id": "github_actions:pytorch-crcr-ci:140231316773",
-                  "external_id": "140231316773",
+                  "id": "github_actions:pytorch-crcr-ci:147287503193",
+                  "external_id": "147287503193",
                   "name": "pytorch-riscv64-jenkins-ci",
                   "status": "completed",
                   "conclusion": "failure",
-                  "started_at": "2026-11-27T00:06:41Z",
-                  "completed_at": "2026-11-27T02:50:36Z",
-                  "duration_seconds": 9835,
-                  "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/45914793254/job/140231316773",
+                  "started_at": "2026-12-08T07:26:39Z",
+                  "completed_at": "2026-12-08T09:14:37Z",
+                  "duration_seconds": 6478,
+                  "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/48010656328/job/147287503193",
                   "failed_steps": [
                     {
-                      "number": 4,
+                      "number": 5,
                       "name": "Validate CI result",
                       "status": "completed",
                       "conclusion": "failure",
-                      "started_at": "2026-11-27T02:50:28Z",
-                      "completed_at": "2026-11-27T02:50:28Z",
+                      "started_at": "2026-12-08T09:14:29Z",
+                      "completed_at": "2026-12-08T09:14:29Z",
                       "duration_seconds": 0
                     }
                   ]
@@ -97,8 +97,8 @@
               ]
             },
             {
-              "id": "github_actions:pytorch-crcr-ci:45849426483:1",
-              "external_id": "45849426483",
+              "id": "github_actions:pytorch-crcr-ci:47793997557:1",
+              "external_id": "47793997557",
               "attempt": 1,
               "name": "PyTorch RISC-V CRCR CI",
               "status": "completed",
@@ -106,81 +106,112 @@
               "completion_time_state": "unavailable",
               "branch": null,
               "revision": null,
-              "created_at": "2026-11-26T15:28:22Z",
-              "started_at": "2026-11-26T15:28:22Z",
+              "created_at": "2026-12-07T09:50:08Z",
+              "started_at": "2026-12-07T09:50:08Z",
               "completed_at": null,
-              "updated_at": "2026-11-26T17:15:16Z",
+              "updated_at": "2026-12-07T12:13:28Z",
               "duration_seconds": null,
-              "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/45849426483",
+              "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/47793997557",
               "jobs": [
                 {
-                  "id": "github_actions:pytorch-crcr-ci:140011589127",
-                  "external_id": "140011589127",
+                  "id": "github_actions:pytorch-crcr-ci:146543060256",
+                  "external_id": "146543060256",
                   "name": "pytorch-riscv64-jenkins-ci",
                   "status": "completed",
                   "conclusion": "failure",
-                  "started_at": "2026-11-26T15:28:28Z",
-                  "completed_at": "2026-11-26T17:15:15Z",
-                  "duration_seconds": 6407,
-                  "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/45849426483/job/140011589127",
+                  "started_at": "2026-12-07T09:50:13Z",
+                  "completed_at": "2026-12-07T12:13:27Z",
+                  "duration_seconds": 8594,
+                  "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/47793997557/job/146543060256",
                   "failed_steps": [
                     {
-                      "number": 3,
+                      "number": 4,
                       "name": "Trigger Jenkins and stream results",
                       "status": "completed",
                       "conclusion": "failure",
-                      "started_at": "2026-11-26T15:28:31Z",
-                      "completed_at": "2026-11-26T17:15:09Z",
-                      "duration_seconds": 6398
+                      "started_at": "2026-12-07T09:50:20Z",
+                      "completed_at": "2026-12-07T12:13:20Z",
+                      "duration_seconds": 8580
                     }
                   ]
                 }
               ]
             },
             {
-              "id": "github_actions:pytorch-crcr-ci:45842907556:1",
-              "external_id": "45842907556",
+              "id": "github_actions:pytorch-crcr-ci:47769270633:1",
+              "external_id": "47769270633",
               "attempt": 1,
+              "name": "PyTorch RISC-V CRCR CI",
+              "status": "completed",
+              "conclusion": "success",
+              "completion_time_state": "unavailable",
+              "branch": null,
+              "revision": null,
+              "created_at": "2026-12-07T07:07:25Z",
+              "started_at": "2026-12-07T07:07:25Z",
+              "completed_at": null,
+              "updated_at": "2026-12-07T09:18:05Z",
+              "duration_seconds": null,
+              "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/47769270633",
+              "jobs": [
+                {
+                  "id": "github_actions:pytorch-crcr-ci:146461580670",
+                  "external_id": "146461580670",
+                  "name": "pytorch-riscv64-jenkins-ci",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "started_at": "2026-12-07T07:07:30Z",
+                  "completed_at": "2026-12-07T09:18:05Z",
+                  "duration_seconds": 7835,
+                  "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/47769270633/job/146461580670",
+                  "failed_steps": []
+                }
+              ]
+            },
+            {
+              "id": "github_actions:pytorch-crcr-ci:47361477235:2",
+              "external_id": "47361477235",
+              "attempt": 2,
               "name": "PyTorch RISC-V CRCR CI",
               "status": "completed",
               "conclusion": "failure",
               "completion_time_state": "unavailable",
               "branch": null,
               "revision": null,
-              "created_at": "2026-11-26T14:49:44Z",
-              "started_at": "2026-11-26T14:49:44Z",
+              "created_at": "2026-12-04T15:08:24Z",
+              "started_at": "2026-12-04T15:31:26Z",
               "completed_at": null,
-              "updated_at": "2026-11-26T14:50:38Z",
+              "updated_at": "2026-12-04T15:43:04Z",
               "duration_seconds": null,
-              "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/45842907556",
+              "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/47361477235",
               "jobs": [
                 {
-                  "id": "github_actions:pytorch-crcr-ci:139988988475",
-                  "external_id": "139988988475",
+                  "id": "github_actions:pytorch-crcr-ci:145155000339",
+                  "external_id": "145155000339",
                   "name": "pytorch-riscv64-jenkins-ci",
                   "status": "completed",
                   "conclusion": "failure",
-                  "started_at": "2026-11-26T14:49:49Z",
-                  "completed_at": "2026-11-26T14:50:38Z",
-                  "duration_seconds": 49,
-                  "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/45842907556/job/139988988475",
+                  "started_at": "2026-12-04T15:31:35Z",
+                  "completed_at": "2026-12-04T15:43:04Z",
+                  "duration_seconds": 689,
+                  "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/47361477235/job/145155000339",
                   "failed_steps": [
                     {
-                      "number": 3,
+                      "number": 4,
                       "name": "Trigger Jenkins and stream results",
                       "status": "completed",
                       "conclusion": "failure",
-                      "started_at": "2026-11-26T14:49:52Z",
-                      "completed_at": "2026-11-26T14:50:33Z",
-                      "duration_seconds": 41
+                      "started_at": "2026-12-04T15:31:42Z",
+                      "completed_at": "2026-12-04T15:42:56Z",
+                      "duration_seconds": 674
                     }
                   ]
                 }
               ]
             },
             {
-              "id": "github_actions:pytorch-crcr-ci:45839944993:1",
-              "external_id": "45839944993",
+              "id": "github_actions:pytorch-crcr-ci:47356618129:1",
+              "external_id": "47356618129",
               "attempt": 1,
               "name": "PyTorch RISC-V CRCR CI",
               "status": "completed",
@@ -188,73 +219,32 @@
               "completion_time_state": "unavailable",
               "branch": null,
               "revision": null,
-              "created_at": "2026-11-26T14:31:54Z",
-              "started_at": "2026-11-26T14:31:54Z",
+              "created_at": "2026-12-04T14:41:29Z",
+              "started_at": "2026-12-04T14:41:29Z",
               "completed_at": null,
-              "updated_at": "2026-11-26T14:33:14Z",
+              "updated_at": "2026-12-04T14:41:50Z",
               "duration_seconds": null,
-              "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/45839944993",
+              "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/47356618129",
               "jobs": [
                 {
-                  "id": "github_actions:pytorch-crcr-ci:139978661645",
-                  "external_id": "139978661645",
+                  "id": "github_actions:pytorch-crcr-ci:145122757208",
+                  "external_id": "145122757208",
                   "name": "pytorch-riscv64-jenkins-ci",
                   "status": "completed",
                   "conclusion": "failure",
-                  "started_at": "2026-11-26T14:31:59Z",
-                  "completed_at": "2026-11-26T14:33:14Z",
-                  "duration_seconds": 75,
-                  "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/45839944993/job/139978661645",
+                  "started_at": "2026-12-04T14:41:35Z",
+                  "completed_at": "2026-12-04T14:41:50Z",
+                  "duration_seconds": 15,
+                  "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/47356618129/job/145122757208",
                   "failed_steps": [
                     {
-                      "number": 3,
+                      "number": 4,
                       "name": "Trigger Jenkins and stream results",
                       "status": "completed",
                       "conclusion": "failure",
-                      "started_at": "2026-11-26T14:32:02Z",
-                      "completed_at": "2026-11-26T14:33:08Z",
-                      "duration_seconds": 66
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "github_actions:pytorch-crcr-ci:45838876394:1",
-              "external_id": "45838876394",
-              "attempt": 1,
-              "name": "PyTorch RISC-V CRCR CI",
-              "status": "completed",
-              "conclusion": "failure",
-              "completion_time_state": "unavailable",
-              "branch": null,
-              "revision": null,
-              "created_at": "2026-11-26T14:25:32Z",
-              "started_at": "2026-11-26T14:25:32Z",
-              "completed_at": null,
-              "updated_at": "2026-11-26T14:26:58Z",
-              "duration_seconds": null,
-              "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/45838876394",
-              "jobs": [
-                {
-                  "id": "github_actions:pytorch-crcr-ci:139974925368",
-                  "external_id": "139974925368",
-                  "name": "pytorch-riscv64-jenkins-ci",
-                  "status": "completed",
-                  "conclusion": "failure",
-                  "started_at": "2026-11-26T14:25:38Z",
-                  "completed_at": "2026-11-26T14:26:58Z",
-                  "duration_seconds": 80,
-                  "external_url": "https://github.com/ruyici/pytorch-ci/actions/runs/45838876394/job/139974925368",
-                  "failed_steps": [
-                    {
-                      "number": 3,
-                      "name": "Trigger Jenkins and stream results",
-                      "status": "completed",
-                      "conclusion": "failure",
-                      "started_at": "2026-11-26T14:25:41Z",
-                      "completed_at": "2026-11-26T14:26:52Z",
-                      "duration_seconds": 71
+                      "started_at": "2026-12-04T14:41:42Z",
+                      "completed_at": "2026-12-04T14:41:42Z",
+                      "duration_seconds": 0
                     }
                   ]
                 }

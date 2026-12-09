@@ -1,18 +1,18 @@
 {
   "schema_version": "1.1.0",
-  "snapshot_id": "a2f26425-056f-4542-ac19-028e095770d9",
+  "snapshot_id": "db6ea564-2597-49d3-8e28-d7674dbd617c",
   "data_kind": "live",
-  "generated_at": "2026-11-27T17:39:50Z",
+  "generated_at": "2026-12-09T07:31:17Z",
   "timezone": "UTC",
   "windows": [
     {
       "days": 7,
-      "starts_at": "2026-11-21T00:00:00Z",
-      "ends_at": "2026-11-27T17:39:50Z",
+      "starts_at": "2026-12-03T00:00:00Z",
+      "ends_at": "2026-12-09T07:31:17Z",
       "coverage": {
         "state": "partial",
-        "covered_from": "2026-11-26T14:25:32Z",
-        "covered_through": "2026-11-27T00:06:35Z",
+        "covered_from": "2026-12-04T14:41:29Z",
+        "covered_through": "2026-12-08T07:26:32Z",
         "all_attempts_enumerated": false
       },
       "minimum_sample_size": 5,
@@ -52,12 +52,12 @@
     },
     {
       "days": 30,
-      "starts_at": "2026-10-29T00:00:00Z",
-      "ends_at": "2026-11-27T17:39:50Z",
+      "starts_at": "2026-11-10T00:00:00Z",
+      "ends_at": "2026-12-09T07:31:17Z",
       "coverage": {
         "state": "partial",
-        "covered_from": "2026-11-26T14:25:32Z",
-        "covered_through": "2026-11-27T00:06:35Z",
+        "covered_from": "2026-12-04T14:41:29Z",
+        "covered_through": "2026-12-08T07:26:32Z",
         "all_attempts_enumerated": false
       },
       "minimum_sample_size": 5,
